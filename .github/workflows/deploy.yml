@@ -32,6 +32,8 @@ jobs:
       - name: Build frozen visual reference
         run: |
           git worktree add --detach "$RUNNER_TEMP/portfolio-baseline" 72c8099810cd6da8df1f1c324cd1d587d588e0b8
+          # Refresh only the approved CineFlow media; keep the historic layout baseline.
+          git -C "$RUNNER_TEMP/portfolio-baseline" restore --source 7a5c25bbd84f8d0fb5ebc41dbea8db2a90abf420 --worktree -- ":(glob)assets/img/portfolio/cineflow-*" src/data/projectDetails.ts
           cd "$RUNNER_TEMP/portfolio-baseline"
           npm ci
           python scripts/optimize-thumbnails.py

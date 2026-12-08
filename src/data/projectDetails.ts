@@ -59,17 +59,15 @@ const projectDetails: Array<Omit<ProjectDetail, "heroImage"> & { heroImage?: str
       },
     ],
     gallery: [
-      { src: "assets/img/portfolio/cineflow-main.webp", alt: "CineFlow 메인 화면" },
-      { src: "assets/img/portfolio/cineflow-booking.webp", alt: "CineFlow 예매 화면" },
-      { src: "assets/img/portfolio/cineflow-admin.png", alt: "CineFlow 관리자 화면" },
-      {
-        src: "assets/img/portfolio/cineflow-booking-gallery.png",
-        alt: "CineFlow 빠른예매 진행 화면",
-      },
-      {
-        src: "assets/img/portfolio/cineflow-admin-gallery.png",
-        alt: "CineFlow 관리자 상영일정 관리 화면",
-      },
+      { src: "assets/img/portfolio/cineflow-main.webp", alt: "CineFlow 메인 영화 목록" },
+      { src: "assets/img/portfolio/cineflow-detail.webp", alt: "CineFlow 영화 상세 정보와 출연진" },
+      { src: "assets/img/portfolio/cineflow-booking-gallery.png", alt: "CineFlow 극장별 상영시간표" },
+      { src: "assets/img/portfolio/cineflow-booking.webp", alt: "CineFlow 예매 인원 및 좌석 선택" },
+      { src: "assets/img/portfolio/cineflow-payment.webp", alt: "CineFlow 예매 결제 화면" },
+      { src: "assets/img/portfolio/cineflow-mypage.webp", alt: "CineFlow 회원 마이페이지" },
+      { src: "assets/img/portfolio/cineflow-support.webp", alt: "CineFlow 고객센터 자주 묻는 질문" },
+      { src: "assets/img/portfolio/cineflow-admin.png", alt: "CineFlow 관리자 운영 대시보드" },
+      { src: "assets/img/portfolio/cineflow-admin-gallery.png", alt: "CineFlow 관리자 상영일정 관리" },
     ],
   },
   {
