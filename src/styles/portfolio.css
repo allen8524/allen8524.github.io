@@ -318,6 +318,30 @@
   margin-top: 0;
 }
 
+@media (min-width: 992px) {
+  .portfolio-container:has(> .portfolio-item + .portfolio-item) .portfolio-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 320px;
+    background: var(--surface-color);
+  }
+
+  .portfolio-container:has(> .portfolio-item + .portfolio-item) .portfolio-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-position: center;
+  }
+
+  .portfolio-container:has(> .portfolio-item + .portfolio-item) .portfolio-title {
+    min-block-size: 2.6em;
+  }
+
+  .portfolio-container:has(> .portfolio-item + .portfolio-item) .portfolio-summary-row {
+    align-items: flex-start;
+  }
+}
+
 @media (min-width: 768px) and (max-width: 1399px) {
   .portfolio .portfolio-summary-row .portfolio-cta {
     flex-direction: column;
