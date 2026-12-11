@@ -194,6 +194,15 @@ for (const [engine, browserType] of Object.entries(engines)) {
           mark("project row aligns thumbnails, titles and actions");
           await page.getByRole("button", {name:"전체",exact:true}).click();
           await page.locator(".portfolio-card").nth(1).waitFor();
+          await page.mouse.move(0, 0);
+          await page.evaluate(() => document.fonts.ready);
+          await page.waitForFunction(() => {
+            const cards = [...document.querySelectorAll(".portfolio-card")].slice(0, 2);
+            return cards.length === 2 && cards.every(card => {
+              const style = getComputedStyle(card);
+              return style.opacity === "1" && (style.transform === "none" || new DOMMatrixReadOnly(style.transform).isIdentity);
+            });
+          });
           const cards = await page.locator(".portfolio-card").evaluateAll(items =>
             items.slice(0, 2).map(card => [".portfolio-image", ".portfolio-title", ".portfolio-cta"]
               .map(selector => card.querySelector(selector).getBoundingClientRect().top)));
