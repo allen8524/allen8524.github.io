@@ -182,6 +182,23 @@ for (const [engine, browserType] of Object.entries(engines)) {
         await page.goBack();
         await page.waitForFunction(() => document.activeElement?.id === "portfolio");
         assert.equal(await springFilter.getAttribute("aria-pressed"), "true");
+        mark("project menu returns from detail and restores the filter");
+        await page.locator(".portfolio-cta .primary").first().click();
+        await page.locator(".project-detail-hero h1").waitFor();
+        if (width < 1200) await page.locator(".site-topbar-menu-toggle").click();
+        await page.locator("#navmenu").getByRole("button", {name:"프로젝트",exact:true}).click();
+        await page.waitForURL("**/?filter=spring#portfolio");
+        await page.waitForFunction(() => document.activeElement?.id === "portfolio");
+        assert.equal(await springFilter.getAttribute("aria-pressed"), "true");
+        if (width >= 992) {
+          mark("project row aligns thumbnails, titles and actions");
+          await page.getByRole("button", {name:"전체",exact:true}).click();
+          await page.locator(".portfolio-card").nth(1).waitFor();
+          const cards = await page.locator(".portfolio-card").evaluateAll(items =>
+            items.slice(0, 2).map(card => [".portfolio-image", ".portfolio-title", ".portfolio-cta"]
+              .map(selector => card.querySelector(selector).getBoundingClientRect().top)));
+          cards[0].forEach((top, i) => assert(Math.abs(top - cards[1][i]) <= 1, "project row alignment"));
+        }
         mark("email copy and fallback");
         const copy = page.getByRole("button", { name: "이메일 복사", exact: true });
         await copy.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));

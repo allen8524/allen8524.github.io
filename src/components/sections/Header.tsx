@@ -66,7 +66,10 @@ function Header() {
 
   const moveToSection = (sectionId: string) => {
     setIsOpen(false);
-    navigate({ pathname: "/", search: isHome ? location.search : "", hash: `#${sectionId}` });
+    const projectListSearch = sectionId === "portfolio" && typeof location.state?.projectListSearch === "string"
+      ? location.state.projectListSearch
+      : "";
+    navigate({ pathname: "/", search: isHome ? location.search : projectListSearch, hash: `#${sectionId}` });
   };
 
   return (

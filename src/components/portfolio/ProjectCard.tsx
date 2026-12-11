@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import type { Project } from "../../types/project";
 import { formatMiddleDotSpacing } from "../../utils/typography";
 import { thumbnailUrl } from "../../utils/thumbnail";
@@ -10,6 +10,7 @@ type ProjectCardProps = {
 };
 
 function ProjectCard({ project }: ProjectCardProps) {
+  const { search } = useLocation();
   const projectTitle = formatMiddleDotSpacing(project.title);
   const thumbnail = useRef<HTMLImageElement>(null);
   const [preview, setPreview] = useState<PreviewState | null>(null);
@@ -46,7 +47,7 @@ function ProjectCard({ project }: ProjectCardProps) {
             <p className="portfolio-description">{formatMiddleDotSpacing(project.description)}</p>
           )}
           <div className="portfolio-cta">
-            <Link to={project.detailUrl} className="portfolio-link primary" aria-label={`상세보기: ${projectTitle}`}>
+            <Link to={project.detailUrl} state={{ projectListSearch: search }} className="portfolio-link primary" aria-label={`상세보기: ${projectTitle}`}>
               상세보기
             </Link>
             <a href={project.githubUrl} className="portfolio-link secondary" target="_blank" rel="noopener noreferrer" aria-label={`GitHub: ${projectTitle}`}>
