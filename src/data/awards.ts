@@ -1,10 +1,5 @@
 export const recentAchievements = [
   {
-    id: "information-processing-industrial-engineer-2026",
-    date: "2026.12",
-    text: "정보처리산업기사 합격",
-  },
-  {
     id: "aws-service-competition-2025",
     date: "2025.12",
     text: "AWS 서비스 활용능력 경진대회 금상",
