@@ -36,6 +36,17 @@ jobs:
           git -C "$RUNNER_TEMP/portfolio-baseline" restore --source 7a5c25bbd84f8d0fb5ebc41dbea8db2a90abf420 --worktree -- ":(glob)assets/img/portfolio/cineflow-*" src/data/projectDetails.ts
           # Include the approved credential row on both sides; preserve all historical CSS and layout checks.
           git -C "$RUNNER_TEMP/portfolio-baseline" restore --source 98df9e882678371225fdd8b9ac01a4e2e06e6e39 --worktree -- src/data/awards.ts
+          # Normalize this one approved label in the pinned reference without importing candidate content.
+          python - "$RUNNER_TEMP/portfolio-baseline/src/data/awards.ts" <<'PY'
+          from pathlib import Path
+          import sys
+          path = Path(sys.argv[1])
+          text = path.read_text(encoding="utf-8")
+          old = 'name: "정보처리산업기사 합격",'
+          if text.count(old) != 1:
+              raise SystemExit("Expected one credential label in the visual reference")
+          path.write_text(text.replace(old, 'name: "정보처리산업기사",'), encoding="utf-8")
+          PY
           cd "$RUNNER_TEMP/portfolio-baseline"
           npm ci
           python scripts/optimize-thumbnails.py
