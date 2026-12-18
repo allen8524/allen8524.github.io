@@ -1,5 +1,10 @@
 export const recentAchievements = [
   {
+    id: "information-processing-industrial-engineer-2026",
+    date: "2026.12",
+    text: "정보처리산업기사 실기 합격",
+  },
+  {
     id: "aws-service-competition-2025",
     date: "2025.12",
     text: "AWS 서비스 활용능력 경진대회 금상",
@@ -22,6 +27,11 @@ export const recentAchievements = [
 ] as const;
 
 export const resumeAwards = [
+  {
+    id: "information-processing-industrial-engineer",
+    name: "정보처리산업기사 실기 합격",
+    provider: "한국산업인력공단 · 2026.12",
+  },
   {
     id: "computer-system-operator",
     name: "컴퓨터응용선반기능사",
