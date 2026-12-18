@@ -13,6 +13,10 @@
 
 [![Portfolio quality and Pages](https://github.com/allen8524/allen8524.github.io/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/allen8524/allen8524.github.io/actions/workflows/deploy.yml)
 
+## 자격
+
+- 정보처리산업기사 합격 (한국산업인력공단, 2026.12.18)
+
 ## 프로젝트
 
 | 프로젝트 | 분류 | 핵심 내용 | 상세 |

@@ -23,6 +23,11 @@ export const recentAchievements = [
 
 export const resumeAwards = [
   {
+    id: "information-processing-industrial-engineer",
+    name: "정보처리산업기사 합격",
+    provider: "한국산업인력공단 · 2026.12",
+  },
+  {
     id: "computer-system-operator",
     name: "컴퓨터응용선반기능사",
     provider: "한국산업인력공단 · 2021.07",
